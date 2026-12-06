@@ -1,45 +1,4 @@
 <!DOCTYPE html><html lang="ja"><head><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/><link rel="icon" type="image/png" href="apple-touch-icon.png"/><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><meta name="apple-mobile-web-app-title" content="FBOスコア"/><title>FBO デジタルスコアブック</title><style>:root{--navy:#0B2545;--blue:#1D63B8;--blue-light:#E6F0FA;--gold:#F59E0B;--bg:#F1F5F9;--card:#FFF;--border:#CBD5E1;--text:#0F172A;--muted:#64748B;--red:#DC2626;--green:#16A34A}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}header{background:var(--navy);color:#fff;padding:12px 16px;border-bottom:4px solid var(--gold);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}header h1{margin:0;font-size:16px;font-weight:800}.badge{background:#16A34A;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}.badge.mgr{background:var(--gold);color:#0B2545}.container{max-width:960px;margin:0 auto;padding:12px}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}.card-title{font-size:15px;font-weight:800;color:var(--navy);margin:0 0 10px;border-left:4px solid var(--blue);padding-left:8px}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:640px){.grid-2{grid-template-columns:1fr}}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}input,select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff}button,a.btn-link,label.btn-file{border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;padding:10px 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}button:active,a.btn-link:active,label.btn-file:active{transform:scale(.97)}.btn-primary{background:var(--blue);color:#fff}.btn-navy{background:var(--navy);color:#fff}.btn-gold{background:var(--gold);color:#0B2545}.btn-danger{background:var(--red);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-outline{background:#fff;border:1.5px solid var(--border);color:var(--text)}.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}nav.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:100}nav.bottom-nav.mgr-nav{grid-template-columns:repeat(3,1fr)}nav.bottom-nav button{background:transparent;color:var(--muted);font-size:11px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}nav.bottom-nav button.active{color:var(--blue);font-weight:800}.tab-pane{display:none}.tab-pane.active{display:block}table.sb,table.stats,table.official-sb{width:100%;border-collapse:collapse;font-size:12px;text-align:center}table.sb th,table.sb td{border:1px solid #334155;padding:6px 4px}table.sb th,table.stats th{background:var(--navy);color:#fff}.status-bar{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center}.bso-box{background:#0F172A;color:#fff;border-radius:12px;padding:10px 12px}.bso-row{display:flex;align-items:center;gap:8px;margin:4px 0;font-weight:800}.dot{width:16px;height:16px;border-radius:50%;background:#334155;display:inline-block}.dot.b.on{background:#22C55E}.dot.s.on{background:#EAB308}.dot.o.on{background:#EF4444}.diamond-wrap{position:relative;width:160px;height:150px;margin:0 auto;background:#DCFCE7;border-radius:12px;border:1px solid #86EFAC}.base{position:absolute;width:30px;height:30px;background:#fff;border:2px solid #475569;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;cursor:pointer}.base span{transform:rotate(-45deg);display:block}.base.occupied{background:var(--gold);border-color:#B45309}.base-2{top:18px;left:65px}.base-3{top:62px;left:20px}.base-1{top:62px;left:110px}.base-h{top:106px;left:65px;background:#E2E8F0}.pitch-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.play-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pos-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.pos-btn{background:#E2E8F0;padding:10px 4px}.pos-btn.selected{background:var(--blue);color:#fff}table.official-sb th,table.official-sb td{border:1px solid #64748B;padding:4px}table.official-sb th{background:var(--blue-light);color:var(--navy)}.pa-cell{width:72px;height:68px;background:#fff}.pa-item.editable{cursor:pointer;border-radius:6px}.pa-item.editable:hover{background:#FEF3C7;outline:1.5px dashed #F59E0B}table.stats th,table.stats td{border:1px solid var(--border);padding:6px 5px}table.stats td.left{text-align:left;font-weight:700}.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:200;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:16px;max-height:85vh;overflow-y:auto}.lineup-row{display:grid;grid-template-columns:36px 1fr 78px;gap:6px;margin-bottom:6px;align-items:center}.order-num{font-weight:800;text-align:center;background:var(--blue-light);padding:8px 0;border-radius:6px}</style>
-/* FBO_GAME_DATE_ICON_FIX_START */
-<style>
-#game-date,
-input[id*="game-date" i],
-input[type="date"] {
-  width: 100% !important;
-  max-width: 100% !important;
-  height: 38px !important;
-  min-height: 38px !important;
-  max-height: 38px !important;
-  padding: 6px 10px !important;
-  font-size: 14px !important;
-  line-height: 24px !important;
-  font-family: inherit !important;
-  box-sizing: border-box !important;
-  vertical-align: middle !important;
-}
-#game-date::-webkit-calendar-picker-indicator,
-input[type="date"]::-webkit-calendar-picker-indicator {
-  width: 16px !important;
-  height: 16px !important;
-  min-width: 16px !important;
-  min-height: 16px !important;
-  padding: 0 !important;
-  margin: 0 0 0 6px !important;
-  transform: none !important;
-}
-#game-date::-webkit-datetime-edit,
-#game-date::-webkit-datetime-edit-fields-wrapper,
-input[type="date"]::-webkit-datetime-edit,
-input[type="date"]::-webkit-datetime-edit-fields-wrapper {
-  display: inline-flex !important;
-  align-items: center !important;
-  height: 24px !important;
-  line-height: 24px !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  font-size: 14px !important;
-}
-</style>
-/* FBO_GAME_DATE_ICON_FIX_END */
 </head><body><header><h1>⚾ FBO デジタルスコアブック</h1><span class="badge" id="mode-badge">監督モード（全機能）</span></header><div class="container"><div id="tab-setup" class="tab-pane active"><div class="card" id="mgr-lineup-import-card" style="display:none;background:#FEF3C7;border-color:#F59E0B"><div class="card-title" style="border-left-color:#B45309">監督からのスタメン反映</div><p style="font-size:12px;margin:0 0 8px">監督から届いたオーダーファイル（JSON）を読み込むと、スタメンと試合設定が自動反映されます。</p><label class="btn-file btn-primary" style="width:100%">📥 監督のオーダーを読み込む<input type="file" accept=".json" style="display:none" onchange="importLineupOnlyJSON(event)"/></label></div><div class="card"><div class="card-title">試合基本設定</div><div class="grid-2"><div><label>試合日</label><input type="date" id="game-date"/></div><div><label>対戦相手チーム</label><input type="text" id="opp-name" value=""/ placeholder="対戦相手チームを入力" value=""></div><div><label>球場</label><input id="ground-name" type="text" value="" placeholder="球場を入力"></div><div><label>先攻/後攻(FBO)</label><select id="fbo-side"><option value="top">FBO 先攻(表)</option><option value="bottom">FBO 後攻(裏)</option></select></div><div><label>イニング</label><select id="max-innings"><option value="6" selected>6回制</option><option value="7" selected>7回制</option></select></div><div><label>FBO先発投手</label><select id="fbo-pitcher"></select></div></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn-outline btn-sm" onclick="fillSampleLineup()">⚡ サンプルオーダー</button><button class="btn-outline btn-sm" onclick="addLineupSlot()">＋ 打順追加</button><button class="btn-outline btn-sm" id="btn-save-draft" onclick="saveLineupDraft()">💾 下書き保存</button></div></div><div class="grid-2"><div class="card"><div class="card-title">FBO オーダー</div><div id="fbo-lineup-list"></div></div><div class="card"><div class="card-title">相手 オーダー</div><div id="opp-lineup-list"></div></div></div><div style="display:grid;gap:8px"><button class="btn-gold" id="btn-send-lineup" style="width:100%;padding:13px;font-size:15px" onclick="shareLineupToMgr()">📤 このオーダーをマネージャーへ送信</button><button class="btn-primary" style="width:100%;padding:14px;font-size:16px" onclick="startNewGame()">⚾ このオーダーで試合記録を開始</button></div></div><div id="tab-live" class="tab-pane"><div class="card"><div style="overflow-x:auto"><table class="sb" id="scoreboard-table"></table></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><span id="inning-badge" style="background:var(--navy);color:#fff;padding:4px 10px;border-radius:8px;font-weight:800">1回表</span><span id="offense-team-label" style="font-weight:800;margin-left:6px;color:var(--blue)">FBOの攻撃</span></div><div style="display:flex;gap:6px"><button class="btn-outline btn-sm" onclick="undoLastAction()">↩ 戻す</button><button class="btn-outline btn-sm" onclick="openSubModal()">🔄 交代/タイブレーク</button></div></div><div style="background:var(--blue-light);padding:8px 12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between"><div><span style="font-size:11px;color:var(--muted)">打者</span><br/><strong id="current-batter-display">1番</strong></div><div style="text-align:right"><span style="font-size:11px;color:var(--muted)">投手/球数</span><br/><strong id="current-pitcher-display">0球</strong></div></div><div class="status-bar"><div class="bso-box"><div class="bso-row"><span>B</span><span class="dot b" id="b1"></span><span class="dot b" id="b2"></span><span class="dot b" id="b3"></span></div><div class="bso-row"><span>S</span><span class="dot s" id="s1"></span><span class="dot s" id="s2"></span></div><div class="bso-row"><span>O</span><span class="dot o" id="o1"></span><span class="dot o" id="o2"></span></div><div style="font-size:11px;color:#94A3B8;margin-top:6px" id="pitch-seq-display">配球: なし</div></div><div><div class="diamond-wrap"><div class="base base-2" id="base-2" onclick="toggleRunner(2)"><span id="r2-name">二塁</span></div><div class="base base-3" id="base-3" onclick="toggleRunner(3)"><span id="r3-name">三塁</span></div><div class="base base-1" id="base-1" onclick="toggleRunner(1)"><span id="r1-name">一塁</span></div><div class="base base-h"><span>本</span></div></div></div></div></div><div class="card"><div class="card-title">カウント入力</div><div class="pitch-btns"><button class="btn-green" onclick="recordPitch('B')">ボール(B)</button><button class="btn-gold" onclick="recordPitch('S')">ストライク(S)</button><button class="btn-outline" onclick="recordPitch('F')">ファウル(F)</button></div><div class="card-title">結果入力</div><div class="play-grid"><button class="btn-danger" onclick="openPlayModal('1B','単打')">単打(1B)</button><button class="btn-danger" onclick="openPlayModal('2B','二塁打')">二塁打(2B)</button><button class="btn-danger" onclick="openPlayModal('3B','三塁打')">三塁打(3B)</button><button class="btn-danger" onclick="openPlayModal('HR','本塁打')">本塁打(HR)</button><button class="btn-navy" onclick="openPlayModal('GO','ゴロ')">ゴロ</button><button class="btn-navy" onclick="openPlayModal('FO','フライ')">フライ</button><button class="btn-navy" onclick="openPlayModal('LO','ライナー')">ライナー</button><button class="btn-navy" onclick="openPlayModal('DP','併殺打')">併殺(DP)</button><button class="btn-primary" onclick="recordQuickPlay('BB','四球')">四球(BB)</button><button class="btn-primary" onclick="recordQuickPlay('HBP','死球')">死球(HBP)</button><button class="btn-outline" onclick="openPlayModal('E','失策')">失策(E)</button><button class="btn-outline" onclick="openPlayModal('SH','犠打/飛')">犠打/飛</button><button class="btn-gold" onclick="recordRunnerEvent('SB','盗塁')">盗塁(SB)</button><button class="btn-outline" onclick="recordRunnerEvent('CS','盗塁死')">盗塁死</button><button class="btn-outline" onclick="recordRunnerEvent('WP','暴投進塁')">暴投/捕逸</button><button class="btn-outline" onclick="recordRunnerEvent('RUN_SCORE','+1点')">+1点生還</button></div></div></div><div id="tab-book" class="tab-pane"><div class="card" id="mgr-share-card" style="display:none;background:#FEF3C7;border-color:#F59E0B"><div class="card-title" style="border-left-color:#B45309">当日の試合保存・監督へ送信</div><p style="font-size:12px;margin:0 0 8px">記録が終わったら今日の試合データを保存・送信してください（過去のスコアや成績は非表示に設定されています）。</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-primary" onclick="shareGameOnlyJSON()">📤 今日の試合を監督へ送信</button><button class="btn-outline btn-sm" onclick="resetCurrentGameOnly()">🗑️ 次の試合用にクリア</button></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div class="card-title" style="margin:0">公式スコアブック <span id="edit-hint" style="font-size:11px;color:var(--blue);font-weight:700">（※マス目タップで直接修正可）</span></div><div><button class="btn-primary btn-sm" id="btn-book-fbo" onclick="switchBookSide('fbo')">FBO</button><button class="btn-outline btn-sm" id="btn-book-opp" onclick="switchBookSide('opp')">相手</button></div></div><div style="overflow-x:auto" id="official-scorebook-container"></div></div></div><div id="tab-stats" class="tab-pane"><div class="card" style="background:#EFF6FF;border-color:#93C5FD"><div class="card-title">Googleスプレッドシート「個人成績」連携</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn-link btn-navy btn-sm" href="https://docs.google.com/spreadsheets/d/189B-NkhekSuA3PicjNICTuek59pPIIRxj3pY4SHggH8/edit" target="_blank">📊 「個人成績」シートを開く</a><button class="btn-primary btn-sm" onclick="copySheetRows('bat')">📋 打者ログをシート用にコピー</button><button class="btn-primary btn-sm" onclick="copySheetRows('pit')">📋 投手ログをシート用にコピー</button></div><div id="copy-toast" style="font-size:12px;color:#16A34A;font-weight:700;margin-top:6px"></div></div><div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><div class="card-title" style="margin:0">過去スコア保存・読込・送信</div><button class="btn-green btn-sm" onclick="saveCurrentGameToHistory()">💾 履歴に確定保存</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn-outline btn-sm" onclick="shareGameOnlyJSON()">📤 試合データ送信</button><button class="btn-outline btn-sm" onclick="exportAllDataJSON()">💾 全バックアップ書出</button><label class="btn-file btn-outline btn-sm" style="margin:0">📥 マネの記録/JSON読込<input type="file" accept=".json" style="display:none" onchange="importAllDataJSON(event)"/></label></div><div id="saved-games-list" style="font-size:13px"></div></div><div class="card"><div class="card-title">FBO 打者成績（通算）</div><div style="overflow-x:auto"><table class="stats" id="batter-stats-table"></table></div></div><div class="card"><div class="card-title">FBO 投手成績（7名対象）</div><div style="overflow-x:auto"><table class="stats" id="pitcher-stats-table"></table></div></div></div></div><div class="modal-backdrop" id="play-modal"><div class="modal"><h3 id="play-modal-title" style="margin-top:0">守備番号</h3><div class="pos-grid"><button class="pos-btn" data-pos="1" onclick="selectPos(1)">1投</button><button class="pos-btn" data-pos="2" onclick="selectPos(2)">2捕</button><button class="pos-btn" data-pos="3" onclick="selectPos(3)">3一</button><button class="pos-btn" data-pos="4" onclick="selectPos(4)">4二</button><button class="pos-btn" data-pos="5" onclick="selectPos(5)">5三</button><button class="pos-btn" data-pos="6" onclick="selectPos(6)">6遊</button><button class="pos-btn" data-pos="7" onclick="selectPos(7)">7左</button><button class="pos-btn" data-pos="8" onclick="selectPos(8)">8中</button><button class="pos-btn" data-pos="9" onclick="selectPos(9)">9右</button><button class="pos-btn" data-pos="0" onclick="selectPos(0)">なし</button></div><div style="margin-top:12px"><label>得点</label><select id="play-runs-input"><option value="auto">自動</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn-outline" style="flex:1" onclick="closePlayModal()">取消</button><button class="btn-primary" style="flex:1" onclick="confirmPlayModal()">確定</button></div></div></div><div class="modal-backdrop" id="edit-pa-modal"><div class="modal"><h3 style="margin-top:0;color:var(--navy)">記録の直接修正（監督専用）</h3><p id="edit-pa-info" style="font-size:13px;font-weight:700"></p><label>結果コード</label><select id="edit-pa-code"><option value="1B">単打 (1B)</option><option value="2B">二塁打 (2B)</option><option value="3B">三塁打 (3B)</option><option value="HR">本塁打 (HR)</option><option value="GO">ゴロアウト (GO)</option><option value="FO">フライアウト (FO)</option><option value="LO">ライナー (LO)</option><option value="SO">三振 (SO)</option><option value="BB">四球 (BB)</option><option value="HBP">死球 (HBP)</option><option value="E">失策出塁 (E)</option><option value="SH">犠打/犠飛 (SH)</option><option value="DP">併殺打 (DP)</option><option value="SB">盗塁 (SB)</option></select><div style="margin-top:8px"><label>表示ラベル（例：遊ゴロ、中安など）</label><input id="edit-pa-label"/></div><div style="margin-top:8px"><label>打点 / 生還数</label><select id="edit-pa-runs"><option value="0">0点</option><option value="1">1点</option><option value="2">2点</option><option value="3">3点</option><option value="4">4点</option></select></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn-danger btn-sm" onclick="deletePALog()">削除</button><button class="btn-outline" style="flex:1" onclick="closeEditPAModal()">閉じる</button><button class="btn-primary" style="flex:1" onclick="saveEditedPALog()">修正を保存</button></div></div></div><div class="modal-backdrop" id="sub-modal"><div class="modal"><h3 style="margin-top:0">交代・タイブレーク</h3><button class="btn-gold" style="width:100%;margin-bottom:10px" onclick="applyTiebreak()">タイブレーク(無死1・2塁)</button><label>投手交代</label><select id="sub-pitcher-select"></select><button class="btn-primary" style="width:100%;margin:6px 0 12px" onclick="changeFBOPitcher()">投手交代</button><label>代打</label><select id="sub-batter-select"></select><button class="btn-primary" style="width:100%;margin:6px 0 12px" onclick="pinchHitBatter()">代打</button><button class="btn-outline" style="width:100%" onclick="closeSubModal()">閉じる</button></div></div><nav class="bottom-nav" id="main-nav"><button class="active" onclick="switchTab('setup',this)">📋試合設定</button><button onclick="switchTab('live',this)">⚾スコア入力</button><button onclick="switchTab('book',this)">📖スコアブック</button><button id="nav-stats-btn" onclick="switchTab('stats',this)">📊成績・履歴</button></nav><script>
 const IS_MGR=new URLSearchParams(location.search).get("mode")==="mgr";
 const FBO_ROSTER=[{kanji:"アイキ（古谷 愛絆）",kana:"アイキ"},{kanji:"エイスケ（雨宮 英祐）",kana:"エイスケ"},{kanji:"ユウスケ（稲田 優佑）",kana:"ユウスケ"},{kanji:"ソウタ（日高 聡太）",kana:"ソウタ"},{kanji:"ハヤト（植村 勇斗）",kana:"ハヤト"},{kanji:"コウガ（宮定 煌河）",kana:"コウガ"},{kanji:"タイキ（吉岡 大義）",kana:"タイキ"},{kanji:"コタロウ（青砥 虎太郎）",kana:"コタロウ"},{kanji:"タクミ（尾形 拓実）",kana:"タクミ"},{kanji:"シュンタ（吉武 寿師）",kana:"ヒサシ"},{kanji:"レイジ（川崎 怜）",kana:"リョウ"},{kanji:"カズマ（西 和真）",kana:"カズマ"},{kanji:"ユウタ（後藤 優太）",kana:"ユウタ"},{kanji:"シンタロウ（北崎 真太郎）",kana:"シンタロウ"},{kanji:"ハヤタ（池上 隼汰）",kana:"シュンタ"},{kanji:"キョウタロウ（棚田 恭太郎）",kana:"キョウタロウ"},{kanji:"ヤマト（永楽 大和）",kana:"ヤマト"},{kanji:"ミツキ（湊 充希）",kana:"ミツキ"},{kanji:"ユウシ（樋口 裕志）",kana:"ユウシ"},{kanji:"レイジ（久松 令治）",kana:"レイジ"}];
@@ -103,5 +62,83 @@ function saveCurrentState(){localStorage.setItem(K1,JSON.stringify(game));}
 function loadSavedState(){const s=localStorage.getItem(K1);if(s)try{game=JSON.parse(s);}catch(e){}updateAllViews();}
 function switchTab(n,b){document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active"));document.getElementById(`tab-${n}`).classList.add("active");document.querySelectorAll("nav.bottom-nav button").forEach(x=>x.classList.remove("active"));if(b)b.classList.add("active");}
 window.addEventListener("DOMContentLoaded",initSetupUI);
+</script>
+<script>
+(function(){
+  if (window.__FBO_20_PITCHERS_RESTORED__) return;
+  window.__FBO_20_PITCHERS_RESTORED__ = true;
+
+  const ROSTER_20 = [
+    "アイキ（古谷 愛絆）",
+    "エイスケ（雨宮 英祐）",
+    "ユウスケ（稲田 優佑）",
+    "ソウタ（日高 聡太）",
+    "ハヤト（植村 勇斗）",
+    "ハヤタ（池上 隼汰）",
+    "コウガ（宮定 煌河）",
+    "タイキ（吉岡 大義）",
+    "コタロウ（青砥 虎太郎）",
+    "タクミ（尾形 拓実）",
+    "シュンタ（吉武 寿師）",
+    "レイジ（川崎 怜）",
+    "カズマ（西 和真）",
+    "ユウタ（後藤 優太）",
+    "シンタロウ（北崎 真太郎）",
+    "キョウタロウ（棚田 恭太郎）",
+    "ヤマト（永楽 大和）",
+    "ミツキ（湊 充希）",
+    "ユウシ（樋口 裕志）",
+    "レイジ（久松 令治）"
+  ];
+
+  function restorePitchers20(){
+    document.querySelectorAll("select").forEach(sel => {
+      const ctx = [
+        sel.id || "",
+        sel.name || "",
+        sel.getAttribute("aria-label") || "",
+        sel.closest("div, tr, .row, .field, label")?.textContent || ""
+      ].join(" ").slice(0, 120);
+
+      if (!/先発|投手|pitcher/i.test(ctx)) return;
+
+      sel.innerHTML = "";
+
+      const opt0 = document.createElement("option");
+      opt0.value = "";
+      opt0.textContent = "-- 選手 --";
+      opt0.selected = true;
+      sel.appendChild(opt0);
+
+      ROSTER_20.forEach(full => {
+        const opt = document.createElement("option");
+        opt.value = full;
+        opt.textContent = full;
+        sel.appendChild(opt);
+      });
+
+      if (sel.dataset.fboUserPicked !== "1") {
+        sel.value = "";
+        sel.selectedIndex = 0;
+      }
+
+      if (sel.dataset.fboPickBound !== "1") {
+        sel.addEventListener("change", () => {
+          sel.dataset.fboUserPicked = "1";
+        });
+        sel.dataset.fboPickBound = "1";
+      }
+    });
+  }
+
+  window.addEventListener("load", () => {
+    restorePitchers20();
+    setTimeout(restorePitchers20, 200);
+    setTimeout(restorePitchers20, 700);
+  });
+  document.addEventListener("click", () => {
+    setTimeout(restorePitchers20, 60);
+  });
+})();
 </script>
 </body></html>
