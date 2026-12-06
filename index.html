@@ -140,4 +140,60 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
 })();
 </script>
 
+
+<script>
+(function(){
+  function unlockAllPitchers(){
+    const selects = Array.from(document.querySelectorAll("select"));
+    const allItems = [];
+    const seen = new Set();
+    selects.forEach(sel => {
+      Array.from(sel.options).forEach(opt => {
+        const txt = (opt.textContent || "").trim();
+        const val = opt.value;
+        if (!txt || txt.startsWith("--") || txt.includes("選択")) return;
+        const key = val + "||" + txt;
+        if (!seen.has(key)) {
+          seen.add(key);
+          allItems.push({ val, txt });
+        }
+      });
+    });
+
+    const pitcherSelects = selects.filter(sel => {
+      const ctx = [
+        sel.id || "",
+        sel.name || "",
+        sel.ariaLabel || "",
+        sel.closest("label,div,tr,section")?.textContent || ""
+      ].join(" ").slice(0, 100);
+      return /先発|投手|pitcher|starter/i.test(ctx);
+    });
+
+    pitcherSelects.forEach(sel => {
+      const curVal = sel.value;
+      const existingVals = new Set(Array.from(sel.options).map(o => o.value));
+      const existingTxts = new Set(Array.from(sel.options).map(o => (o.textContent || "").trim()));
+      allItems.forEach(item => {
+        if (!existingVals.has(item.val) && !existingTxts.has(item.txt)) {
+          const opt = document.createElement("option");
+          opt.value = item.val;
+          opt.textContent = item.txt;
+          sel.appendChild(opt);
+        }
+      });
+      if (curVal) sel.value = curVal;
+    });
+  }
+
+  const obs = new MutationObserver(unlockAllPitchers);
+  window.addEventListener("DOMContentLoaded", () => {
+    unlockAllPitchers();
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+  setTimeout(unlockAllPitchers, 300);
+  setTimeout(unlockAllPitchers, 1000);
+})();
+</script>
+
 </body></html>
