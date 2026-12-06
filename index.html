@@ -64,7 +64,7 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
 </script>
 <script>
 (function(){
-  const FULL_ROSTER_20 = [
+  const ROSTER_20 = [
     "アイキ（古谷 愛絆）",
     "エイスケ（雨宮 英祐）",
     "ユウスケ（稲田 優佑）",
@@ -87,7 +87,7 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
     "レイジ（久松 令治）"
   ];
 
-  const ALIAS_MAP = {
+  const ALIAS = {
     "古谷 愛絆": "アイキ（古谷 愛絆）",
     "雨宮 英祐": "エイスケ（雨宮 英祐）",
     "稲田 優佑": "ユウスケ（稲田 優佑）",
@@ -110,71 +110,63 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
     "久松 令治": "レイジ（久松 令治）"
   };
 
-  function normalizeRosterValue(val){
-    if (!val) return "";
-    const clean = String(val).replace(/\（[^）]*\）/g, "").replace(/\s+/g, " ").trim();
-    if (FULL_ROSTER_20.includes(clean)) return clean;
-    if (ALIAS_MAP[clean]) return ALIAS_MAP[clean];
-    for (const full of FULL_ROSTER_20) {
+  function normName(v){
+    if (!v) return "";
+    const t = String(v).replace(/\（[^）]*\）/g, "").replace(/\s+/g, " ").trim();
+    if (ROSTER_20.includes(t)) return t;
+    if (ALIAS[t]) return ALIAS[t];
+    for (const full of ROSTER_20) {
       const m = full.match(/（(.+?)）/);
       const kana = full.split("（")[0];
-      if ((m && clean.includes(m[1])) || clean === kana || clean.startsWith(kana + "（")) {
+      if ((m && t.includes(m[1])) || t === kana || t.startsWith(kana + "（")) {
         return full;
       }
     }
     return "";
   }
 
-  function populateAll20Pitchers(){
-    const selects = Array.from(document.querySelectorAll("select"));
-    selects.forEach(sel => {
-      const labelCtx = [
-        sel.id || "",
-        sel.name || "",
-        sel.getAttribute("aria-label") || "",
-        sel.closest("div, tr, .row, .field, label")?.textContent || ""
-      ].join(" ").slice(0, 120);
+  let running = false;
+  function fillPitchersOnce(){
+    if (running) return;
+    running = true;
+    try {
+      document.querySelectorAll("select").forEach(sel => {
+        const ctx = [
+          sel.id || "",
+          sel.name || "",
+          sel.getAttribute("aria-label") || "",
+          sel.closest("div, tr, .row, .field, label")?.textContent || ""
+        ].join(" ").slice(0, 120);
 
-      if (!/先発|投手|pitcher/i.test(labelCtx)) return;
+        if (!/先発|投手|pitcher/i.test(ctx)) return;
+        if (sel.dataset.fbo20Done === "1" && sel.options.length === 21) return;
 
-      const selectedNow = normalizeRosterValue(sel.value) || normalizeRosterValue(sel.options[sel.selectedIndex]?.textContent || "");
-      sel.innerHTML = "";
+        const prev = normName(sel.value) || normName(sel.options[sel.selectedIndex]?.textContent || "");
+        sel.innerHTML = "";
 
-      const defOption = document.createElement("option");
-      defOption.value = "";
-      defOption.textContent = "-- 選手 --";
-      sel.appendChild(defOption);
+        const blank = document.createElement("option");
+        blank.value = "";
+        blank.textContent = "-- 選手 --";
+        sel.appendChild(blank);
 
-      FULL_ROSTER_20.forEach(playerLabel => {
-        const opt = document.createElement("option");
-        opt.value = playerLabel;
-        opt.textContent = playerLabel;
-        sel.appendChild(opt);
+        ROSTER_20.forEach(name => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          sel.appendChild(opt);
+        });
+
+        sel.value = prev || "";
+        sel.dataset.fbo20Done = "1";
       });
-
-      sel.value = selectedNow || "";
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", populateAll20Pitchers);
-  } else {
-    populateAll20Pitchers();
-  }
-  setTimeout(populateAll20Pitchers, 150);
-  setTimeout(populateAll20Pitchers, 500);
-  setTimeout(populateAll20Pitchers, 1200);
-
-  const startObserver = () => {
-    if (document.body) {
-      new MutationObserver(populateAll20Pitchers).observe(document.body, { childList: true, subtree: true });
+    } finally {
+      running = false;
     }
-  };
-  if (document.body) {
-    startObserver();
-  } else {
-    document.addEventListener("DOMContentLoaded", startObserver);
   }
+
+  document.addEventListener("DOMContentLoaded", fillPitchersOnce);
+  window.addEventListener("load", fillPitchersOnce);
+  document.addEventListener("click", () => setTimeout(fillPitchersOnce, 50));
 })();
 </script>
 </body></html>
