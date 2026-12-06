@@ -110,9 +110,9 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
     "久松 令治": "レイジ（久松 令治）"
   };
 
-  function normPlayer(str){
-    if (!str) return null;
-    const cleaned = str.replace(/（[ァ-ヶー]+）/g, "").replace(/\s+/g, " ").trim();
+  function normalizeName(v){
+    if (!v) return "";
+    const cleaned = String(v).replace(/（[ァ-ヶー]+）/g, "").replace(/\s+/g, " ").trim();
     if (ROSTER.includes(cleaned)) return cleaned;
     if (ALIAS[cleaned]) return ALIAS[cleaned];
     for (const full of ROSTER) {
@@ -122,59 +122,65 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
         return full;
       }
     }
-    return null;
+    return "";
   }
 
-  function syncAllPlayerAndPitcherSelects(){
+  function getOrderPlayers(){
+    const selects = Array.from(document.querySelectorAll("select"));
+    const orderSel = selects.find(sel => {
+      const txt = (sel.closest("div, tr, .row, .field, label, section")?.textContent || "");
+      const opts = Array.from(sel.options).map(o => o.textContent.trim());
+      return opts.some(o => o.includes("-- 選手 --") || o.includes("--選手--")) && !/先発|投手|pitcher/i.test(txt);
+    });
+    if (!orderSel) return ROSTER;
+    const list = Array.from(orderSel.options)
+      .map(o => normalizeName(o.textContent))
+      .filter((v, idx, arr) => v && arr.indexOf(v) === idx);
+    return list.length ? list : ROSTER;
+  }
+
+  function buildPitcherSelect(sel, players){
+    const prev = normalizeName(sel.value) || normalizeName(sel.options[sel.selectedIndex]?.textContent || "");
+    sel.innerHTML = "";
+
+    const defOpt = document.createElement("option");
+    defOpt.value = "";
+    defOpt.textContent = "-- 選手 --";
+    sel.appendChild(defOpt);
+
+    players.forEach(name => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      sel.appendChild(opt);
+    });
+
+    sel.value = prev || "";
+  }
+
+  function syncPitchers(){
+    const players = getOrderPlayers();
     const selects = Array.from(document.querySelectorAll("select"));
     selects.forEach(sel => {
-      const ctx = [
+      const labelText = [
         sel.id || "",
         sel.name || "",
         sel.getAttribute("aria-label") || "",
-        sel.closest("tr, .row, .field, div, label")?.textContent || ""
-      ].join(" ").slice(0, 140);
+        sel.closest("div, tr, .row, .field, label")?.textContent || ""
+      ].join(" ").slice(0, 120);
 
-      if (/守備|pos|position|inning|イニング|先攻|後攻|top|bottom|塁|out|アウト|球審|天候|球場/i.test(ctx)) {
-        return;
-      }
-
-      const opts = Array.from(sel.options);
-      const isPitcher = /先発|投手|pitcher/i.test(ctx);
-      const hasPlayerOpt = opts.some(o => normPlayer(o.textContent) || normPlayer(o.value));
-      if (!isPitcher && !hasPlayerOpt) return;
-
-      const curNorm = normPlayer(sel.value) || normPlayer(sel.options[sel.selectedIndex]?.textContent || "");
-      const blankOpt = opts.find(o => !o.value || o.textContent.includes("--") || o.textContent.includes("選択") || o.textContent.includes("未選択"));
-
-      sel.innerHTML = "";
-      if (blankOpt) {
-        blankOpt.textContent = "-- 選手 --";
-        blankOpt.value = "";
-        sel.appendChild(blankOpt);
-      }
-
-      ROSTER.forEach(name => {
-        const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = name;
-        sel.appendChild(opt);
-      });
-
-      if (curNorm) {
-        sel.value = curNorm;
-      } else if (blankOpt) {
-        sel.value = "";
+      if (/先発|投手|pitcher/i.test(labelText)) {
+        buildPitcherSelect(sel, players);
       }
     });
   }
 
-  document.addEventListener("DOMContentLoaded", syncAllPlayerAndPitcherSelects);
-  setTimeout(syncAllPlayerAndPitcherSelects, 150);
-  setTimeout(syncAllPlayerAndPitcherSelects, 600);
-  const obs = new MutationObserver(syncAllPlayerAndPitcherSelects);
+  document.addEventListener("DOMContentLoaded", syncPitchers);
+  setTimeout(syncPitchers, 100);
+  setTimeout(syncPitchers, 400);
+  setTimeout(syncPitchers, 1000);
   document.addEventListener("DOMContentLoaded", () => {
-    obs.observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(syncPitchers).observe(document.body, { childList: true, subtree: true });
   });
 })();
 </script>
