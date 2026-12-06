@@ -90,7 +90,7 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
     "レイジ（久松 令治）"
   ];
 
-  function apply20PitchersOnce(){
+  function apply20PitchersDefaultBlank(){
     document.querySelectorAll("select").forEach(sel => {
       if (sel.dataset.fbo20Applied === "1") return;
       const ctx = [
@@ -102,33 +102,30 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
 
       if (!/先発|投手|pitcher/i.test(ctx)) return;
 
-      const currentText = (sel.options[sel.selectedIndex]?.textContent || "").trim();
       sel.innerHTML = "";
 
       const opt0 = document.createElement("option");
       opt0.value = "";
       opt0.textContent = "-- 選手 --";
+      opt0.selected = true;
       sel.appendChild(opt0);
 
       PLAYERS_20.forEach(full => {
         const opt = document.createElement("option");
         opt.value = full;
         opt.textContent = full;
-        const kana = full.split("（")[0];
-        const kanji = (full.match(/（(.+?)）/) || [])[1] || "";
-        if (currentText && (currentText.includes(kana) || (kanji && currentText.includes(kanji)))) {
-          opt.selected = true;
-        }
         sel.appendChild(opt);
       });
 
+      sel.value = "";
+      sel.selectedIndex = 0;
       sel.dataset.fbo20Applied = "1";
     });
   }
 
   window.addEventListener("load", () => {
-    setTimeout(apply20PitchersOnce, 50);
-    setTimeout(apply20PitchersOnce, 400);
+    setTimeout(apply20PitchersDefaultBlank, 50);
+    setTimeout(apply20PitchersDefaultBlank, 400);
   });
 })();
 </script>
