@@ -6,7 +6,7 @@ const POS_NAMES=["","投","捕","一","二","三","遊","左","中","右","DH"],
 let lineupCount=9,bookSide="fbo",pendingPlay={code:"",label:"",pos:0},undoStack=[],editingLogIdx=-1;
 let game={date:new Date().toISOString().slice(0,10),oppName:"",ground:"",fboSide:"top",maxInnings:6,inning:1,half:"top",balls:0,strikes:0,outs:0,pitchSeq:[],bases:[null,null,null,null],fboLineup:[],oppLineup:[],fboBatterIdx:0,oppBatterIdx:0,fboCurrentPitcher:"ハヤト（植村 勇斗）",inningsScore:{top:[0,0,0,0,0,0,0],bottom:[0,0,0,0,0,0,0]},hits:{fbo:0,opp:0},errors:{fbo:0,opp:0},paLogs:[],pitcherStats:{}};
 function initSetupUI(){if(IS_MGR){document.getElementById("mode-badge").textContent="マネージャー専用（当日記録・送信のみ）";document.getElementById("mode-badge").classList.add("mgr");document.getElementById("nav-stats-btn").remove();document.getElementById("tab-stats").remove();document.getElementById("main-nav").classList.add("mgr-nav");document.getElementById("mgr-share-card").style.display="block";document.getElementById("mgr-lineup-import-card").style.display="block";document.getElementById("btn-send-lineup").style.display="none";document.getElementById("btn-save-draft").style.display="none";document.getElementById("edit-hint").style.display="none";}document.getElementById("game-date").value=game.date;const p1=document.getElementById("fbo-pitcher"),p2=document.getElementById("sub-pitcher-select"),b2=document.getElementById("sub-batter-select");p1.innerHTML=p2.innerHTML=b2.innerHTML="";FBO_PITCHERS.forEach(p=>{p1.innerHTML+=`<option value="${p.kanji}">${p.kanji}(${p.kana})</option>`;p2.innerHTML+=`<option value="${p.kanji}">${p.kanji}(${p.kana})</option>`;});FBO_ROSTER.forEach(p=>{b2.innerHTML+=`<option value="${p.kanji}">${p.kanji}(${p.kana})</option>`;});renderLineupInputs();loadLineupDraft();loadSavedState();}
-function renderLineupInputs(){const d1=document.getElementById("fbo-lineup-list"),d2=document.getElementById("opp-lineup-list");d1.innerHTML=d2.innerHTML="";for(let i=0;i<lineupCount;i++){let o1=`<option value="">-- 選手 --</option>`;FBO_ROSTER.forEach(p=>o1+=`<option value="${p.kanji}">${p.kanji}</option>`);let o2="";for(let pos=1;pos<=10;pos++)o2+=`<option value="${pos}" ${pos===(i+1<=9?i+1:10)?"selected":""}>${POS_NAMES[pos]}</option>`;d1.innerHTML+=`<div class="lineup-row"><div class="order-num">${i+1}</div><select id="fbo-p-${i}">${o1}</select><select id="fbo-pos-${i}">${o2}</select></div>`;d2.innerHTML+=`<div class="lineup-row"><div class="order-num">${i+1}</div><input id="opp-p-${i}" value="" placeholder="対戦相手チームを入力"><select id="opp-pos-${i}">${o2}</select></div>`;}}
+function renderLineupInputs(){const d1=document.getElementById("fbo-lineup-list"),d2=document.getElementById("opp-lineup-list");d1.innerHTML=d2.innerHTML="";for(let i=0;i<lineupCount;i++){let o1=`<option value="">-- 選手 --</option>`;FBO_ROSTER.forEach(p=>o1+=`<option value="${p.kanji}">${p.kanji}</option>`);let o2="";for(let pos=1;pos<=10;pos++)o2+=`<option value="${pos}" ${pos===(i+1<=9?i+1:10)?"selected":""}>${POS_NAMES[pos]}</option>`;d1.innerHTML+=`<div class="lineup-row"><div class="order-num">${i+1}</div><select id="fbo-p-${i}">${o1}</select><select id="fbo-pos-${i}">${o2}</select></div>`;d2.innerHTML+=`<div class="lineup-row"><div class="order-num">${i+1}</div><input id="opp-p-${i}" value="" placeholder="を入力"><select id="opp-pos-${i}">${o2}</select></div>`;}}
 function addLineupSlot(){lineupCount++;renderLineupInputs();}
 function fillSampleLineup(){[["シュンタ（吉武 寿師）",8],["カズマ（西 和真）",6],["ハヤト（植村 勇斗）",1],["エイスケ（雨宮 英祐）",2],["タイキ（吉岡 大義）",5],["コウガ（宮定 煌河）",3],["タクミ（尾形 拓実）",4],["シンタロウ（北崎 真太郎）",7],["アイキ（古谷 愛絆）",9]].forEach((x,i)=>{if(document.getElementById(`fbo-p-${i}`)){document.getElementById(`fbo-p-${i}`).value=x[0];document.getElementById(`fbo-pos-${i}`).value=x[1];}});}
 function collectSetupPayload(){const fl=[],ol=[];for(let i=0;i<lineupCount;i++){fl.push({order:i+1,name:document.getElementById(`fbo-p-${i}`).value||`FBO${i+1}番`,pos:+document.getElementById(`fbo-pos-${i}`).value||10});ol.push({order:i+1,name:document.getElementById(`opp-p-${i}`).value||`相手${i+1}番`,pos:+document.getElementById(`opp-pos-${i}`).value||10});}return{date:document.getElementById("game-date").value,oppName:document.getElementById("opp-name").value||"相手",ground:document.getElementById("ground-name").value,fboSide:document.getElementById("fbo-side").value,maxInnings:+document.getElementById("max-innings").value,pitcher:document.getElementById("fbo-pitcher").value,fboLineup:fl,oppLineup:ol};}
@@ -198,7 +198,7 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
 
 <script>
 (function(){
-  function applyOppPlaceholder(){
+  function setOpponentPlaceholder(){
     document.querySelectorAll('input').forEach(inp => {
       const ctx = [
         inp.id || "",
@@ -208,13 +208,16 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
         inp.closest("label, div, tr, .field, .row, section")?.textContent || ""
       ].join(" ").slice(0, 80);
       if (/対戦相手|opponent/i.test(ctx)) {
+        if (inp.value === "対戦相手チーム" || inp.defaultValue === "対戦相手チーム") {
+          inp.value = "";
+          inp.defaultValue = "";
+        }
         inp.placeholder = "対戦相手チームを入力";
-        if (inp.value === "対戦相手チーム") inp.value = "";
       }
     });
   }
-  document.addEventListener("DOMContentLoaded", applyOppPlaceholder);
-  setInterval(applyOppPlaceholder, 500);
+  document.addEventListener("DOMContentLoaded", setOpponentPlaceholder);
+  setInterval(setOpponentPlaceholder, 400);
 })();
 </script>
 </body></html>
