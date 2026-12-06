@@ -62,4 +62,120 @@ function loadSavedState(){const s=localStorage.getItem(K1);if(s)try{game=JSON.pa
 function switchTab(n,b){document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active"));document.getElementById(`tab-${n}`).classList.add("active");document.querySelectorAll("nav.bottom-nav button").forEach(x=>x.classList.remove("active"));if(b)b.classList.add("active");}
 window.addEventListener("DOMContentLoaded",initSetupUI);
 </script>
+<script>
+(function(){
+  const ROSTER = [
+    "アイキ（古谷 愛絆）",
+    "エイスケ（雨宮 英祐）",
+    "ユウスケ（稲田 優佑）",
+    "ソウタ（日高 聡太）",
+    "ハヤト（植村 勇斗）",
+    "ハヤタ（池上 隼汰）",
+    "コウガ（宮定 煌河）",
+    "タイキ（吉岡 大義）",
+    "コタロウ（青砥 虎太郎）",
+    "タクミ（尾形 拓実）",
+    "シュンタ（吉武 寿師）",
+    "レイジ（川崎 怜）",
+    "カズマ（西 和真）",
+    "ユウタ（後藤 優太）",
+    "シンタロウ（北崎 真太郎）",
+    "キョウタロウ（棚田 恭太郎）",
+    "ヤマト（永楽 大和）",
+    "ミツキ（湊 充希）",
+    "ユウシ（樋口 裕志）",
+    "レイジ（久松 令治）"
+  ];
+
+  const ALIAS = {
+    "古谷 愛絆": "アイキ（古谷 愛絆）",
+    "雨宮 英祐": "エイスケ（雨宮 英祐）",
+    "稲田 優佑": "ユウスケ（稲田 優佑）",
+    "日高 聡太": "ソウタ（日高 聡太）",
+    "植村 勇斗": "ハヤト（植村 勇斗）",
+    "池上 隼汰": "ハヤタ（池上 隼汰）",
+    "宮定 煌河": "コウガ（宮定 煌河）",
+    "吉岡 大義": "タイキ（吉岡 大義）",
+    "青砥 虎太郎": "コタロウ（青砥 虎太郎）",
+    "尾形 拓実": "タクミ（尾形 拓実）",
+    "吉武 寿師": "シュンタ（吉武 寿師）",
+    "川崎 怜": "レイジ（川崎 怜）",
+    "西 和真": "カズマ（西 和真）",
+    "後藤 優太": "ユウタ（後藤 優太）",
+    "北崎 真太郎": "シンタロウ（北崎 真太郎）",
+    "棚田 恭太郎": "キョウタロウ（棚田 恭太郎）",
+    "永楽 大和": "ヤマト（永楽 大和）",
+    "湊 充希": "ミツキ（湊 充希）",
+    "樋口 裕志": "ユウシ（樋口 裕志）",
+    "久松 令治": "レイジ（久松 令治）"
+  };
+
+  function normPlayer(str){
+    if (!str) return null;
+    const cleaned = str.replace(/（[ァ-ヶー]+）/g, "").replace(/\s+/g, " ").trim();
+    if (ROSTER.includes(cleaned)) return cleaned;
+    if (ALIAS[cleaned]) return ALIAS[cleaned];
+    for (const full of ROSTER) {
+      const m = full.match(/（(.+?)）/);
+      const kana = full.split("（")[0];
+      if ((m && cleaned.includes(m[1])) || cleaned === kana || cleaned.startsWith(kana + "（")) {
+        return full;
+      }
+    }
+    return null;
+  }
+
+  function syncAllPlayerAndPitcherSelects(){
+    const selects = Array.from(document.querySelectorAll("select"));
+    selects.forEach(sel => {
+      const ctx = [
+        sel.id || "",
+        sel.name || "",
+        sel.getAttribute("aria-label") || "",
+        sel.closest("tr, .row, .field, div, label")?.textContent || ""
+      ].join(" ").slice(0, 140);
+
+      if (/守備|pos|position|inning|イニング|先攻|後攻|top|bottom|塁|out|アウト|球審|天候|球場/i.test(ctx)) {
+        return;
+      }
+
+      const opts = Array.from(sel.options);
+      const isPitcher = /先発|投手|pitcher/i.test(ctx);
+      const hasPlayerOpt = opts.some(o => normPlayer(o.textContent) || normPlayer(o.value));
+      if (!isPitcher && !hasPlayerOpt) return;
+
+      const curNorm = normPlayer(sel.value) || normPlayer(sel.options[sel.selectedIndex]?.textContent || "");
+      const blankOpt = opts.find(o => !o.value || o.textContent.includes("--") || o.textContent.includes("選択") || o.textContent.includes("未選択"));
+
+      sel.innerHTML = "";
+      if (blankOpt) {
+        blankOpt.textContent = "-- 選手 --";
+        blankOpt.value = "";
+        sel.appendChild(blankOpt);
+      }
+
+      ROSTER.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        sel.appendChild(opt);
+      });
+
+      if (curNorm) {
+        sel.value = curNorm;
+      } else if (blankOpt) {
+        sel.value = "";
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", syncAllPlayerAndPitcherSelects);
+  setTimeout(syncAllPlayerAndPitcherSelects, 150);
+  setTimeout(syncAllPlayerAndPitcherSelects, 600);
+  const obs = new MutationObserver(syncAllPlayerAndPitcherSelects);
+  document.addEventListener("DOMContentLoaded", () => {
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
 </body></html>
