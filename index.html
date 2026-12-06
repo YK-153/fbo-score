@@ -64,7 +64,7 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
 </script>
 <script>
 (function(){
-  const ROSTER = [
+  const ALL_20 = [
     "アイキ（古谷 愛絆）",
     "エイスケ（雨宮 英祐）",
     "ユウスケ（稲田 優佑）",
@@ -110,77 +110,58 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
     "久松 令治": "レイジ（久松 令治）"
   };
 
-  function normalizeName(v){
-    if (!v) return "";
-    const cleaned = String(v).replace(/（[ァ-ヶー]+）/g, "").replace(/\s+/g, " ").trim();
-    if (ROSTER.includes(cleaned)) return cleaned;
-    if (ALIAS[cleaned]) return ALIAS[cleaned];
-    for (const full of ROSTER) {
+  function norm(raw){
+    if (!raw) return "";
+    const t = String(raw).replace(/\（[^）]*\）/g, "").replace(/\s+/g, " ").trim();
+    if (ALL_20.includes(t)) return t;
+    if (ALIAS[t]) return ALIAS[t];
+    for (const full of ALL_20) {
       const m = full.match(/（(.+?)）/);
       const kana = full.split("（")[0];
-      if ((m && cleaned.includes(m[1])) || cleaned === kana || cleaned.startsWith(kana + "（")) {
+      if ((m && t.includes(m[1])) || t === kana || t.startsWith(kana + "（")) {
         return full;
       }
     }
     return "";
   }
 
-  function getOrderPlayers(){
-    const selects = Array.from(document.querySelectorAll("select"));
-    const orderSel = selects.find(sel => {
-      const txt = (sel.closest("div, tr, .row, .field, label, section")?.textContent || "");
-      const opts = Array.from(sel.options).map(o => o.textContent.trim());
-      return opts.some(o => o.includes("-- 選手 --") || o.includes("--選手--")) && !/先発|投手|pitcher/i.test(txt);
-    });
-    if (!orderSel) return ROSTER;
-    const list = Array.from(orderSel.options)
-      .map(o => normalizeName(o.textContent))
-      .filter((v, idx, arr) => v && arr.indexOf(v) === idx);
-    return list.length ? list : ROSTER;
-  }
-
-  function buildPitcherSelect(sel, players){
-    const prev = normalizeName(sel.value) || normalizeName(sel.options[sel.selectedIndex]?.textContent || "");
-    sel.innerHTML = "";
-
-    const defOpt = document.createElement("option");
-    defOpt.value = "";
-    defOpt.textContent = "-- 選手 --";
-    sel.appendChild(defOpt);
-
-    players.forEach(name => {
-      const opt = document.createElement("option");
-      opt.value = name;
-      opt.textContent = name;
-      sel.appendChild(opt);
-    });
-
-    sel.value = prev || "";
-  }
-
-  function syncPitchers(){
-    const players = getOrderPlayers();
+  function unlockAll20Pitchers(){
     const selects = Array.from(document.querySelectorAll("select"));
     selects.forEach(sel => {
-      const labelText = [
+      const ctx = [
         sel.id || "",
         sel.name || "",
         sel.getAttribute("aria-label") || "",
         sel.closest("div, tr, .row, .field, label")?.textContent || ""
       ].join(" ").slice(0, 120);
 
-      if (/先発|投手|pitcher/i.test(labelText)) {
-        buildPitcherSelect(sel, players);
-      }
+      if (!/先発|投手|pitcher/i.test(ctx)) return;
+
+      const cur = norm(sel.value) || norm(sel.options[sel.selectedIndex]?.textContent || "");
+      sel.innerHTML = "";
+
+      const blank = document.createElement("option");
+      blank.value = "";
+      blank.textContent = "-- 選手 --";
+      sel.appendChild(blank);
+
+      ALL_20.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        sel.appendChild(opt);
+      });
+
+      sel.value = cur || "";
     });
   }
 
-  document.addEventListener("DOMContentLoaded", syncPitchers);
-  setTimeout(syncPitchers, 100);
-  setTimeout(syncPitchers, 400);
-  setTimeout(syncPitchers, 1000);
+  document.addEventListener("DOMContentLoaded", unlockAll20Pitchers);
+  setTimeout(unlockAll20Pitchers, 100);
+  setTimeout(unlockAll20Pitchers, 500);
+  setTimeout(unlockAll20Pitchers, 1200);
   document.addEventListener("DOMContentLoaded", () => {
-    new MutationObserver(syncPitchers).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(unlockAll20Pitchers).observe(document.body, { childList: true, subtree: true });
   });
 })();
 </script>
