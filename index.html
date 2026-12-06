@@ -64,7 +64,7 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
 </script>
 <script>
 (function(){
-  const ALL_20 = [
+  const FULL_ROSTER_20 = [
     "アイキ（古谷 愛絆）",
     "エイスケ（雨宮 英祐）",
     "ユウスケ（稲田 優佑）",
@@ -87,7 +87,7 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
     "レイジ（久松 令治）"
   ];
 
-  const ALIAS = {
+  const ALIAS_MAP = {
     "古谷 愛絆": "アイキ（古谷 愛絆）",
     "雨宮 英祐": "エイスケ（雨宮 英祐）",
     "稲田 優佑": "ユウスケ（稲田 優佑）",
@@ -110,59 +110,71 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
     "久松 令治": "レイジ（久松 令治）"
   };
 
-  function norm(raw){
-    if (!raw) return "";
-    const t = String(raw).replace(/\（[^）]*\）/g, "").replace(/\s+/g, " ").trim();
-    if (ALL_20.includes(t)) return t;
-    if (ALIAS[t]) return ALIAS[t];
-    for (const full of ALL_20) {
+  function normalizeRosterValue(val){
+    if (!val) return "";
+    const clean = String(val).replace(/\（[^）]*\）/g, "").replace(/\s+/g, " ").trim();
+    if (FULL_ROSTER_20.includes(clean)) return clean;
+    if (ALIAS_MAP[clean]) return ALIAS_MAP[clean];
+    for (const full of FULL_ROSTER_20) {
       const m = full.match(/（(.+?)）/);
       const kana = full.split("（")[0];
-      if ((m && t.includes(m[1])) || t === kana || t.startsWith(kana + "（")) {
+      if ((m && clean.includes(m[1])) || clean === kana || clean.startsWith(kana + "（")) {
         return full;
       }
     }
     return "";
   }
 
-  function unlockAll20Pitchers(){
+  function populateAll20Pitchers(){
     const selects = Array.from(document.querySelectorAll("select"));
     selects.forEach(sel => {
-      const ctx = [
+      const labelCtx = [
         sel.id || "",
         sel.name || "",
         sel.getAttribute("aria-label") || "",
         sel.closest("div, tr, .row, .field, label")?.textContent || ""
       ].join(" ").slice(0, 120);
 
-      if (!/先発|投手|pitcher/i.test(ctx)) return;
+      if (!/先発|投手|pitcher/i.test(labelCtx)) return;
 
-      const cur = norm(sel.value) || norm(sel.options[sel.selectedIndex]?.textContent || "");
+      const selectedNow = normalizeRosterValue(sel.value) || normalizeRosterValue(sel.options[sel.selectedIndex]?.textContent || "");
       sel.innerHTML = "";
 
-      const blank = document.createElement("option");
-      blank.value = "";
-      blank.textContent = "-- 選手 --";
-      sel.appendChild(blank);
+      const defOption = document.createElement("option");
+      defOption.value = "";
+      defOption.textContent = "-- 選手 --";
+      sel.appendChild(defOption);
 
-      ALL_20.forEach(name => {
+      FULL_ROSTER_20.forEach(playerLabel => {
         const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = name;
+        opt.value = playerLabel;
+        opt.textContent = playerLabel;
         sel.appendChild(opt);
       });
 
-      sel.value = cur || "";
+      sel.value = selectedNow || "";
     });
   }
 
-  document.addEventListener("DOMContentLoaded", unlockAll20Pitchers);
-  setTimeout(unlockAll20Pitchers, 100);
-  setTimeout(unlockAll20Pitchers, 500);
-  setTimeout(unlockAll20Pitchers, 1200);
-  document.addEventListener("DOMContentLoaded", () => {
-    new MutationObserver(unlockAll20Pitchers).observe(document.body, { childList: true, subtree: true });
-  });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", populateAll20Pitchers);
+  } else {
+    populateAll20Pitchers();
+  }
+  setTimeout(populateAll20Pitchers, 150);
+  setTimeout(populateAll20Pitchers, 500);
+  setTimeout(populateAll20Pitchers, 1200);
+
+  const startObserver = () => {
+    if (document.body) {
+      new MutationObserver(populateAll20Pitchers).observe(document.body, { childList: true, subtree: true });
+    }
+  };
+  if (document.body) {
+    startObserver();
+  } else {
+    document.addEventListener("DOMContentLoaded", startObserver);
+  }
 })();
 </script>
 </body></html>
