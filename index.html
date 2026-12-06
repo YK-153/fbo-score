@@ -222,18 +222,24 @@ window.addEventListener("DOMContentLoaded",initSetupUI);
 </script>
 <script>
 (function(){
-  function renameOpponentLabel(){
+  function fixOpponentLabel(){
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
-      if (node.nodeValue && node.nodeValue.includes("対戦相手") && !node.nodeValue.includes("対戦相手チーム")) {
-        node.nodeValue = node.nodeValue.replace(/対戦相手(?!チーム)/g, "対戦相手チーム");
+      const v = node.nodeValue;
+      if (v && v.includes("対戦相手") && !v.includes("対戦相手チーム")) {
+        node.nodeValue = v.replace(/対戦相手(?!チーム)/g, "対戦相手チーム");
       }
     }
+    document.querySelectorAll("input").forEach(inp => {
+      if (/対戦相手|opponent/i.test((inp.id || "") + (inp.name || "") + (inp.placeholder || ""))) {
+        inp.placeholder = "対戦相手チームを入力";
+      }
+    });
   }
-  document.addEventListener("DOMContentLoaded", renameOpponentLabel);
-  setTimeout(renameOpponentLabel, 300);
-  setTimeout(renameOpponentLabel, 1000);
+  document.addEventListener("DOMContentLoaded", fixOpponentLabel);
+  setTimeout(fixOpponentLabel, 300);
+  setTimeout(fixOpponentLabel, 1000);
 })();
 </script>
 </body></html>
