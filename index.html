@@ -1,49 +1,42 @@
-<!DOCTYPE html><html lang="ja"><head><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/><link rel="icon" type="image/png" href="apple-touch-icon.png"/><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><meta name="apple-mobile-web-app-title" content="FBOスコア"/><title>FBO デジタルスコアブック</title><style>:root{--navy:#0B2545;--blue:#1D63B8;--blue-light:#E6F0FA;--gold:#F59E0B;--bg:#F1F5F9;--card:#FFF;--border:#CBD5E1;--text:#0F172A;--muted:#64748B;--red:#DC2626;--green:#16A34A}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}header{background:var(--navy);color:#fff;padding:12px 16px;border-bottom:4px solid var(--gold);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}header h1{margin:0;font-size:16px;font-weight:800}.badge{background:#16A34A;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}.badge.mgr{background:var(--gold);color:#0B2545}.container{max-width:960px;margin:0 auto;padding:12px}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}.card-title{font-size:15px;font-weight:800;color:var(--navy);margin:0 0 10px;border-left:4px solid var(--blue);padding-left:8px}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:640px){.grid-2{grid-template-columns:1fr}}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}input,select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff}button,a.btn-link,label.btn-file{border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;padding:10px 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}button:active,a.btn-link:active,label.btn-file:active{transform:scale(.97)}.btn-primary{background:var(--blue);color:#fff}.btn-navy{background:var(--navy);color:#fff}.btn-gold{background:var(--gold);color:#0B2545}.btn-danger{background:var(--red);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-outline{background:#fff;border:1.5px solid var(--border);color:var(--text)}.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}nav.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:100}nav.bottom-nav.mgr-nav{grid-template-columns:repeat(3,1fr)}nav.bottom-nav button{background:transparent;color:var(--muted);font-size:11px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}nav.bottom-nav button.active{color:var(--blue);font-weight:800}.tab-pane{display:none}.tab-pane.active{display:block}table.sb,table.stats,table.official-sb{width:100%;border-collapse:collapse;font-size:12px;text-align:center}table.sb th,table.sb td{border:1px solid #334155;padding:6px 4px}table.sb th,table.stats th{background:var(--navy);color:#fff}.status-bar{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center}.bso-box{background:#0F172A;color:#fff;border-radius:12px;padding:10px 12px}.bso-row{display:flex;align-items:center;gap:8px;margin:4px 0;font-weight:800}.dot{width:16px;height:16px;border-radius:50%;background:#334155;display:inline-block}.dot.b.on{background:#22C55E}.dot.s.on{background:#EAB308}.dot.o.on{background:#EF4444}.diamond-wrap{position:relative;width:160px;height:150px;margin:0 auto;background:#DCFCE7;border-radius:12px;border:1px solid #86EFAC}.base{position:absolute;width:30px;height:30px;background:#fff;border:2px solid #475569;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;cursor:pointer}.base span{transform:rotate(-45deg);display:block}.base.occupied{background:var(--gold);border-color:#B45309}.base-2{top:18px;left:65px}.base-3{top:62px;left:20px}.base-1{top:62px;left:110px}.base-h{top:106px;left:65px;background:#E2E8F0}.pitch-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.play-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pos-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.pos-btn{background:#E2E8F0;padding:10px 4px}.pos-btn.selected{background:var(--blue);color:#fff}table.official-sb th,table.official-sb td{border:1px solid #64748B;padding:4px}table.official-sb th{background:var(--blue-light);color:var(--navy)}.pa-cell{width:72px;height:68px;background:#fff}.pa-item.editable{cursor:pointer;border-radius:6px}.pa-item.editable:hover{background:#FEF3C7;outline:1.5px dashed #F59E0B}table.stats th,table.stats td{border:1px solid var(--border);padding:6px 5px}table.stats td.left{text-align:left;font-weight:700}.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:200;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:16px;max-height:85vh;overflow-y:auto}.lineup-row{display:grid;grid-template-columns:36px 1fr 78px;gap:6px;margin-bottom:6px;align-items:center}.order-num{font-weight:800;text-align:center;background:var(--blue-light);padding:8px 0;border-radius:6px}</style><style>
-#game-date,
-input[type="date"][id*="date" i],
-input[type="date"][name*="date" i] {
-  height: auto !important;
-  min-height: 0 !important;
-  line-height: 1.4 !important;
-  font-size: inherit !important;
-  padding-top: 6px !important;
-  padding-bottom: 6px !important;
-  box-sizing: border-box !important;
-}
-#game-date::-webkit-calendar-picker-indicator,
-#game-date::-webkit-datetime-edit,
-#game-date::-webkit-datetime-edit-fields-wrapper {
-  padding: 0 !important;
-  margin: 0 !important;
-  line-height: 1.4 !important;
-  font-size: inherit !important;
-}
-</style>
+<!DOCTYPE html><html lang="ja"><head><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/><link rel="icon" type="image/png" href="apple-touch-icon.png"/><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><meta name="apple-mobile-web-app-title" content="FBOスコア"/><title>FBO デジタルスコアブック</title><style>:root{--navy:#0B2545;--blue:#1D63B8;--blue-light:#E6F0FA;--gold:#F59E0B;--bg:#F1F5F9;--card:#FFF;--border:#CBD5E1;--text:#0F172A;--muted:#64748B;--red:#DC2626;--green:#16A34A}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}header{background:var(--navy);color:#fff;padding:12px 16px;border-bottom:4px solid var(--gold);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}header h1{margin:0;font-size:16px;font-weight:800}.badge{background:#16A34A;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}.badge.mgr{background:var(--gold);color:#0B2545}.container{max-width:960px;margin:0 auto;padding:12px}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}.card-title{font-size:15px;font-weight:800;color:var(--navy);margin:0 0 10px;border-left:4px solid var(--blue);padding-left:8px}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:640px){.grid-2{grid-template-columns:1fr}}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}input,select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff}button,a.btn-link,label.btn-file{border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px;padding:10px 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}button:active,a.btn-link:active,label.btn-file:active{transform:scale(.97)}.btn-primary{background:var(--blue);color:#fff}.btn-navy{background:var(--navy);color:#fff}.btn-gold{background:var(--gold);color:#0B2545}.btn-danger{background:var(--red);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-outline{background:#fff;border:1.5px solid var(--border);color:var(--text)}.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px}nav.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:100}nav.bottom-nav.mgr-nav{grid-template-columns:repeat(3,1fr)}nav.bottom-nav button{background:transparent;color:var(--muted);font-size:11px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}nav.bottom-nav button.active{color:var(--blue);font-weight:800}.tab-pane{display:none}.tab-pane.active{display:block}table.sb,table.stats,table.official-sb{width:100%;border-collapse:collapse;font-size:12px;text-align:center}table.sb th,table.sb td{border:1px solid #334155;padding:6px 4px}table.sb th,table.stats th{background:var(--navy);color:#fff}.status-bar{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center}.bso-box{background:#0F172A;color:#fff;border-radius:12px;padding:10px 12px}.bso-row{display:flex;align-items:center;gap:8px;margin:4px 0;font-weight:800}.dot{width:16px;height:16px;border-radius:50%;background:#334155;display:inline-block}.dot.b.on{background:#22C55E}.dot.s.on{background:#EAB308}.dot.o.on{background:#EF4444}.diamond-wrap{position:relative;width:160px;height:150px;margin:0 auto;background:#DCFCE7;border-radius:12px;border:1px solid #86EFAC}.base{position:absolute;width:30px;height:30px;background:#fff;border:2px solid #475569;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;cursor:pointer}.base span{transform:rotate(-45deg);display:block}.base.occupied{background:var(--gold);border-color:#B45309}.base-2{top:18px;left:65px}.base-3{top:62px;left:20px}.base-1{top:62px;left:110px}.base-h{top:106px;left:65px;background:#E2E8F0}.pitch-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.play-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pos-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}.pos-btn{background:#E2E8F0;padding:10px 4px}.pos-btn.selected{background:var(--blue);color:#fff}table.official-sb th,table.official-sb td{border:1px solid #64748B;padding:4px}table.official-sb th{background:var(--blue-light);color:var(--navy)}.pa-cell{width:72px;height:68px;background:#fff}.pa-item.editable{cursor:pointer;border-radius:6px}.pa-item.editable:hover{background:#FEF3C7;outline:1.5px dashed #F59E0B}table.stats th,table.stats td{border:1px solid var(--border);padding:6px 5px}table.stats td.left{text-align:left;font-weight:700}.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:200;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:16px;max-height:85vh;overflow-y:auto}.lineup-row{display:grid;grid-template-columns:36px 1fr 78px;gap:6px;margin-bottom:6px;align-items:center}.order-num{font-weight:800;text-align:center;background:var(--blue-light);padding:8px 0;border-radius:6px}</style>
 /* FBO_GAME_DATE_ICON_FIX_START */
 <style>
-#game-date {
-  font-size: 14px !important;
-  line-height: 1.4 !important;
+#game-date,
+input[id*="game-date" i],
+input[type="date"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
   padding: 6px 10px !important;
+  font-size: 14px !important;
+  line-height: 24px !important;
+  font-family: inherit !important;
   box-sizing: border-box !important;
+  vertical-align: middle !important;
 }
-#game-date::-webkit-calendar-picker-indicator {
+#game-date::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator {
   width: 16px !important;
   height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
   padding: 0 !important;
   margin: 0 0 0 6px !important;
-  cursor: pointer !important;
+  transform: none !important;
 }
 #game-date::-webkit-datetime-edit,
 #game-date::-webkit-datetime-edit-fields-wrapper,
-#game-date::-webkit-datetime-edit-text,
-#game-date::-webkit-datetime-edit-month-field,
-#game-date::-webkit-datetime-edit-day-field,
-#game-date::-webkit-datetime-edit-year-field {
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 24px !important;
+  line-height: 24px !important;
   padding: 0 !important;
   margin: 0 !important;
   font-size: 14px !important;
-  line-height: 1.4 !important;
 }
 </style>
 /* FBO_GAME_DATE_ICON_FIX_END */
